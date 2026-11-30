@@ -1041,6 +1041,15 @@ body.sidebar-collapsed .sidebar{width:74px;flex-basis:74px;padding-left:10px;pad
 #inicioView .v2-date-pill{border-radius:12px}
 #inicioView .v2-primary{border-radius:12px;min-height:40px}
 @media(max-width:800px){#inicioView .v2-hero{padding:18px;flex-direction:column;align-items:stretch}#inicioView .v2-hero-actions{justify-content:flex-start}}
+
+/* Ajuste visual exclusivo de Inicio */
+#inicioView .v2-hero{background:linear-gradient(115deg,#102743,#143b63 75%,#205788);border:0;color:#fff;align-items:center;padding:28px;scroll-margin-top:80px}
+#inicioView .v2-hero h1{color:#fff}#inicioView .v2-hero p,#inicioView .v2-eyebrow{color:#d4e5f6}#inicioView .home-title-accent{color:#62b5ff}
+#inicioView .v2-hero-actions{flex-wrap:nowrap;align-items:center}#inicioView .v2-primary{white-space:nowrap;background:#0879dc;color:white}
+#inicioView .demo-att-kpi{border-bottom:3px solid var(--kpi-accent,#1378bd);background:var(--kpi-bg,#f3f8fc)}
+#inicioView .demo-att-kpi-F{--kpi-accent:#d14343;--kpi-bg:#fff3f3}#inicioView .demo-att-kpi-INC{--kpi-accent:#8054bc;--kpi-bg:#f7f2ff}#inicioView .demo-att-kpi-FR{--kpi-accent:#c28a16;--kpi-bg:#fff8e8}#inicioView .demo-att-kpi-V{--kpi-accent:#2575c5;--kpi-bg:#eff6ff}#inicioView .demo-att-kpi-VAC{--kpi-accent:#21936c;--kpi-bg:#effaf4}#inicioView .demo-att-kpi-AP{--kpi-accent:#1694a8;--kpi-bg:#effbfc}
+.project>button{scroll-margin-top:90px}
+@media(max-width:560px){#inicioView .v2-hero-actions{flex-wrap:wrap}}
 </style>
 <style id="autoritas-v2-overrides">
 /* ================= AUTORITAS · V2 VISUAL PASS ================= */
@@ -1252,7 +1261,7 @@ button.attendance-status-card{cursor:pointer}button.attendance-status-card:hover
 
     <button
       class="btn-refresh"
-      onclick="cargarDatos()">
+      onclick="refrescarPortalAutoritas()">
       ↻ Actualizar
     </button>
 
@@ -1289,7 +1298,7 @@ button.attendance-status-card{cursor:pointer}button.attendance-status-card:hover
   <div class="home-v2">
     <div class="v2-hero">
       <div class="home-welcome"><div class="v2-eyebrow"><span class="home-status-dot"></span> CENTRO DE CONTROL · AUTORITAS MÉXICO</div><h1>Panel de operaciones <span class="home-title-accent">AUTORITAS</span></h1><p>Seguimiento operativo, personal y novedades en un solo lugar.</p></div>
-      <div class="v2-hero-actions"><label class="inicio-fecha-chip inicio-fecha-global"><span>Consultar fecha</span><input id="homeIncidenciasFechaInicio" type="date" aria-label="Fecha de indicadores de Inicio" onchange="consultarIncidenciasInicioV2()"></label><span class="v2-date-pill" id="inicioFechaActual">▦ Actualizado con información del portal</span><button class="v2-primary" type="button" onclick="consultarIncidenciasInicioV2()">↻ Actualizar vista</button></div>
+      <div class="v2-hero-actions"><label class="inicio-fecha-chip inicio-fecha-global"><span>Consultar fecha</span><input id="homeIncidenciasFechaInicio" type="date" aria-label="Fecha de indicadores de Inicio" onchange="consultarIncidenciasInicioV2()"></label><button class="v2-primary" type="button" onclick="consultarIncidenciasInicioV2(true)">↻ Actualizar vista</button></div>
     </div>
     <div class="v2-metrics">
       <article class="v2-metric" style="--accent:#1378bd;--pale:#e6f3ff"><div class="v2-metric-head"><span>Personal total</span><i>♙</i></div><strong id="homeV2Personal">—</strong><div class="v2-metric-foot"><b>Estado de fuerza</b><span>· padrón del portal</span></div><div class="v2-mini-bar"><span></span></div></article>
@@ -1897,6 +1906,12 @@ function finalizarCargaInicialEstado(){
   // Unidades se consulta de forma independiente y no depende de Estado de fuerza.
 }
 
+function refrescarPortalAutoritas(){
+  cacheAsistencias.clear();
+  if(document.getElementById('asistenciasView').classList.contains('active')){cargarCatalogoServiciosAsistenciasOficial(true);return;}
+  if(document.getElementById('inicioView').classList.contains('active'))consultarIncidenciasInicioV2(true);
+  cargarDatos();
+}
 function cargarDatos(){
 
   // Catálogo oficial e indicadores de Asistencias se cargan en paralelo,
@@ -3231,9 +3246,16 @@ function crearPersona(persona){
    BAJAS
 ===================================================== */
 
+function ordenFechaBaja(persona){
+  const s=String(fechaBaja(persona)||'').trim();
+  const iso=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  const mx=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+  const n=iso?Date.UTC(+iso[1],+iso[2]-1,+iso[3]):mx?Date.UTC(+mx[3],+mx[2]-1,+mx[1]):Date.parse(s);
+  return Number.isFinite(n)?n:-Infinity;
+}
 function renderizarBajas(){
 
-  const bajas = personal.filter(esBaja);
+  const bajas = personal.filter(esBaja).sort((a,b)=>ordenFechaBaja(b)-ordenFechaBaja(a));
   const contenedor = document.getElementById("bajasBody");
 
   if(!bajas.length){
@@ -3303,9 +3325,8 @@ function toggleProject(button){
     button.closest(".project");
 
 
-  project.classList.toggle(
-    "open"
-  );
+  const abierto=project.classList.toggle("open");
+  if(abierto) requestAnimationFrame(()=>button.scrollIntoView({block:'start',behavior:'instant'}));
 
 }
 
@@ -4611,25 +4632,36 @@ function construirServiciosAsistencias(registrosExtra=[]){
   select.innerHTML='<option value="">Todos los servicios</option>';
   catalogo.forEach(item=>{const option=document.createElement("option");option.value=item.value;option.textContent=item.label;select.appendChild(option);});
   if(actual&&[...select.options].some(o=>o.value===actual))select.value=actual;
+  else if(catalogo.length && (!catalogoAsistenciasCargado || !seleccionAsistenciaEstablecida || actual))select.value=catalogo[0].value;
+  if(catalogo.length)seleccionAsistenciaEstablecida=true;
 }
 
+let seleccionAsistenciaEstablecida=false;
 let catalogoAsistenciasEnCurso=false;
 let catalogoAsistenciasCargado=false;
-function cargarCatalogoServiciosAsistenciasOficial(){
-  if(catalogoAsistenciasEnCurso || catalogoAsistenciasCargado) return;
+function cargarCatalogoServiciosAsistenciasOficial(forzar=false){
+  if(catalogoAsistenciasEnCurso) return;
+  if(catalogoAsistenciasCargado && !forzar){if(!datosAsistencias&&!consultaAsistenciasEnCurso)consultarAsistencias(true);return;}
+  const info=document.getElementById('asistenciasInfo');
+  if(info)info.textContent='Cargando catálogo de HISTORIAL...';
+  const select=document.getElementById('asistenciaServicio');
+  if(select)select.disabled=true;
   catalogoAsistenciasEnCurso=true;
   const callback='callback_asistenciacatalogo_'+Date.now();
   const script=document.createElement('script');
   let terminado=false;
-  const limpiar=()=>{catalogoAsistenciasEnCurso=false;try{delete window[callback]}catch(e){};try{script.remove()}catch(e){}};
-  const timeout=setTimeout(()=>{if(terminado)return;terminado=true;limpiar();console.warn('No fue posible cargar el catálogo de HISTORIAL.');},20000);
+  const limpiar=()=>{catalogoAsistenciasEnCurso=false;if(select)select.disabled=false;try{delete window[callback]}catch(e){};try{script.remove()}catch(e){}};
+  const timeout=setTimeout(()=>{if(terminado)return;terminado=true;limpiar();if(info)info.textContent='No fue posible cargar el catálogo. Pulsa Actualizar para reintentar.';},20000);
   window[callback]=function(data){if(terminado)return;terminado=true;clearTimeout(timeout);try{
     if(!data||data.ok!==true||!Array.isArray(data.serviciosAsistencia))throw new Error(data?.error||'Respuesta de catálogo inválida');
     serviciosAsistencia=data.serviciosAsistencia;
     catalogoAsistenciasCargado=true;
     construirServiciosAsistencias();
-  }catch(error){console.error('Catálogo oficial de asistencias:',error)}finally{limpiar()}};
-  script.onerror=function(){if(terminado)return;terminado=true;clearTimeout(timeout);limpiar();console.error('Error de conexión al catálogo HISTORIAL')};
+    limpiar();
+    if(serviciosAsistencia.length && document.getElementById('asistenciasView').classList.contains('active'))consultarAsistencias(forzar?'forzar':true);
+    else if(info && !serviciosAsistencia.length)info.textContent='HISTORIAL no devolvió servicios.';
+  }catch(error){if(info)info.textContent='Error de catálogo: '+error.message;console.error('Catálogo oficial de asistencias:',error)}finally{limpiar()}};
+  script.onerror=function(){if(terminado)return;terminado=true;clearTimeout(timeout);limpiar();if(info)info.textContent='Error de conexión al catálogo HISTORIAL';console.error('Error de conexión al catálogo HISTORIAL')};
   script.src=API_URL+'?modulo=asistenciacatalogo&callback='+callback+'&_='+Date.now();
   document.head.appendChild(script);
 }
@@ -4726,9 +4758,9 @@ function fechaISOHoy(){
   return `${y}-${m}-${dia}`;
 }
 
-function consultarIncidenciasInicioV2(){
+function consultarIncidenciasInicioV2(forzar=false){
  const fecha=document.getElementById('homeIncidenciasFechaInicio')?.value||fechaISOHoy();
- consultarIncidenciasInicioIndependientes(fecha);
+ consultarIncidenciasInicioIndependientes(fecha,forzar);
 }
 function abrirServicioDesdeInicioV2(servicio){
  const select=document.getElementById('asistenciaServicio');
@@ -4791,6 +4823,8 @@ function programarConsultaAsistencias(espera=350){
 }
 
 function consultarAsistencias(automatica=false){
+  if(catalogoAsistenciasEnCurso)return;
+  if(!catalogoAsistenciasCargado){cargarCatalogoServiciosAsistenciasOficial(true);return;}
 
   const servicio = document.getElementById("asistenciaServicio").value;
   const fechaInicio = document.getElementById("asistenciaFechaInicio").value;
@@ -5395,7 +5429,7 @@ function limpiarFiltrosAsistenciasV2(){
   const ini=document.getElementById('asistenciaFechaInicio');
   const fin=document.getElementById('asistenciaFechaFin');
   const hoy=fechaISOHoy();
-  if(s)s.value='';if(ini)ini.value=hoy;if(fin)fin.value=hoy;
+  if(s)s.selectedIndex=s.options.length>1?1:0;if(ini)ini.value=hoy;if(fin)fin.value=hoy;
   window.categoriaIncidenciaSeleccionadaV2='TODAS';
   cacheAsistencias.clear();programarConsultaAsistencias(50);
 }
@@ -5438,7 +5472,7 @@ function mostrarAvisoConsultaInicio(mensaje,puedeReintentar){
  aviso.textContent=mensaje+' ';
  if(puedeReintentar){const boton=document.createElement('button');boton.type='button';boton.className='demo-att-button demo-att-secondary';boton.textContent='REINTENTAR';boton.style.marginLeft='10px';boton.onclick=consultarIncidenciasInicioV2;aviso.appendChild(boton);}
 }
-function consultarIncidenciasInicioIndependientes(fecha){
+function consultarIncidenciasInicioIndependientes(fecha,forzar=false){
  fecha=fecha||fechaISOHoy();
  const secuencia=++secuenciaIncidenciasInicio;
  fechaIncidenciasInicioConsultada=fecha;
@@ -5465,7 +5499,7 @@ function consultarIncidenciasInicioIndependientes(fecha){
   const desc=document.getElementById('incidenciasDiaDescripcion');if(desc)desc.textContent='Todos los servicios · '+formatearFechaCorta(fecha);
  };
  script.onerror=()=>fallar('No se pudo conectar con el API.');
- script.src=API_URL+'?modulo=iniciodiario&fechaInicio='+encodeURIComponent(fecha)+'&callback='+callback+'&_='+Date.now();
+ script.src=API_URL+'?modulo=iniciodiario&forzar='+(forzar?'1':'0')+'&fechaInicio='+encodeURIComponent(fecha)+'&callback='+callback+'&_='+Date.now();
  document.head.appendChild(script);
 }
 // INICIO: V representa las vacantes VIGENTES del último turno con reporte
@@ -5606,4 +5640,3 @@ cargarDatos();
 
 </body>
 </html>
-
