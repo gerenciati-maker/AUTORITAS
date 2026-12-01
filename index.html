@@ -1237,6 +1237,46 @@ button.attendance-status-card{cursor:pointer}button.attendance-status-card:hover
 @media(max-width:850px){.v2-dashboard-grid{grid-template-columns:1fr}.v2-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.v2-hero,.fines-page-head{align-items:flex-start;flex-direction:column}.v2-hero-actions{justify-content:flex-start}.fines-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.v2-module-grid,.unit-rubro-grid{grid-template-columns:1fr 1fr}.v2-hero h1{font-size:23px}.v2-metrics,.fines-kpis{grid-template-columns:1fr 1fr;gap:8px}.v2-metric,.fines-kpi{padding:12px}.v2-metric>strong,.fines-kpi strong{font-size:23px}.v2-dashboard-grid{gap:10px}.v2-panel-head,.v2-modules-heading,.unit-rubros-heading{align-items:flex-start;flex-direction:column}.fines-filters{grid-template-columns:1fr}.fines-table-head{align-items:flex-start;flex-direction:column}}
 </style>
+
+<style id="autoritas-30nov-visual">
+#inicioView .home-v2{gap:12px;display:flex;flex-direction:column}
+#inicioView .v2-hero{min-height:112px;padding:18px 22px;border-radius:9px;background:linear-gradient(90deg,#071e36 0%,#0b2948 40%,rgba(7,30,54,.35) 65%,#092540 84%),url(data:image/jpeg;base64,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) 64% center/auto 100% no-repeat,#092540;box-shadow:0 3px 10px #10274322}
+#inicioView .home-welcome h1{font-size:clamp(20px,2vw,30px);margin:7px 0;color:#fff}
+#inicioView .home-welcome p{font-size:13px;color:#d5e3f1}
+#inicioView .home-welcome .v2-eyebrow{font-size:10px;color:#bcd5ed}
+#inicioView .v2-hero-actions{padding:10px 12px;background:#092c50dd;border:1px solid #295477;border-radius:10px;gap:12px}
+#inicioView .inicio-fecha-chip{background:transparent;border:0;box-shadow:none;padding:0;min-width:140px}
+#inicioView .inicio-fecha-chip span{color:#e3edf9;font-size:11px}
+#inicioView .inicio-fecha-chip input{background:white;border-radius:6px;padding:7px 9px;color:#102743;width:140px;max-width:100%}
+#inicioView .v2-primary{border-radius:7px;min-height:37px;font-size:13px;background:linear-gradient(#1689f8,#075bc8)}
+#inicioView #attendanceDailyPanel{padding:0;border:0;background:transparent;box-shadow:none;margin:0;display:flex;flex-direction:column;gap:8px}
+#inicioView #attendanceDailyPanel>.demo-att-section-title{order:2;margin:0;padding:4px 2px}
+#inicioView #attendanceDailyPanel>.demo-att-section-title h2{font-size:14px;margin:0}
+#inicioView #attendanceDailyPanel>.demo-att-section-title .demo-att-eyebrow{display:none}
+#inicioView #attendanceDailyPanel>.demo-att-section-title p{font-size:11px;margin:2px 0}
+#inicioView #resumenIncidenciasDia{order:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0}
+#inicioView #avisoIncidenciasInicio{order:3;margin:0}
+#inicioView #incidenciasDiaLista{order:4}
+#inicioView #attendanceDailyPanel>.demo-att-footnote{order:5;margin:0;font-size:11px}
+#inicioView .demo-att-kpi{display:grid;grid-template-columns:1fr;grid-template-rows:30px auto auto;justify-items:start;align-items:center;text-align:left;gap:4px;min-height:110px;padding:10px 12px;border-radius:9px;border:1px solid color-mix(in srgb,var(--kpi-accent) 22%,white);border-bottom:4px solid var(--kpi-accent);background:var(--kpi-bg);box-shadow:0 3px 8px #10274312;opacity:1}
+#inicioView .demo-att-kpi-icon{width:30px;height:30px;font-size:16px;color:var(--kpi-accent);background:transparent;display:flex;align-items:center;justify-content:flex-start}
+#inicioView .demo-att-kpi-icon svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#inicioView .demo-att-kpi-copy{min-width:0;display:block}
+#inicioView .demo-att-kpi-copy b{font-size:11px;line-height:1.15;color:#152d48;display:block;white-space:normal}
+#inicioView .demo-att-kpi-copy small{display:none}
+#inicioView .demo-att-kpi strong{font-size:29px;line-height:1;color:#102743;justify-self:start;margin:0}
+#inicioView .v2-metrics{gap:10px;margin:0}
+#inicioView .v2-metric{padding:12px;border-radius:9px;min-height:0}
+#inicioView .v2-dashboard-grid{gap:12px;grid-template-columns:1fr 1fr}
+#inicioView .v2-panel{border-radius:9px}
+#inicioView .v2-module-grid{gap:10px}
+#inicioView .v2-module-grid button{min-height:80px;padding:12px;border-radius:9px}
+#estadoView .force-bajas .bajas-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+#estadoView .baja-person{grid-template-columns:112px minmax(0,1fr)}
+#estadoView .baja-person .baja-photo{width:112px;height:132px}
+@media(max-width:1100px){#inicioView #resumenIncidenciasDia{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#inicioView #resumenIncidenciasDia{grid-template-columns:repeat(2,minmax(0,1fr))}#inicioView .v2-dashboard-grid{grid-template-columns:1fr}#inicioView .v2-hero-actions{flex-wrap:wrap}#estadoView .baja-person{grid-template-columns:96px minmax(0,1fr)}#estadoView .baja-person .baja-photo{width:96px;height:116px}}
+</style>
 </head>
 
 <body>
@@ -1300,6 +1340,7 @@ button.attendance-status-card{cursor:pointer}button.attendance-status-card:hover
       <div class="home-welcome"><div class="v2-eyebrow"><span class="home-status-dot"></span> CENTRO DE CONTROL · AUTORITAS MÉXICO</div><h1>Panel de operaciones <span class="home-title-accent">AUTORITAS</span></h1><p>Seguimiento operativo, personal y novedades en un solo lugar.</p></div>
       <div class="v2-hero-actions"><label class="inicio-fecha-chip inicio-fecha-global"><span>Consultar fecha</span><input id="homeIncidenciasFechaInicio" type="date" aria-label="Fecha de indicadores de Inicio" onchange="consultarIncidenciasInicioV2()"></label><button class="v2-primary" type="button" onclick="consultarIncidenciasInicioV2(true)">↻ Actualizar vista</button></div>
     </div>
+  <section id="attendanceDailyPanel" class="demo-att-card"><div class="demo-att-section-title"><div><span class="demo-att-eyebrow">TODOS LOS SERVICIOS</span><h2 id="incidenciasDiaTitulo">Concentrado general de incidencias</h2><p id="incidenciasDiaDescripcion">Consulta las incidencias del día seleccionado.</p></div><span class="demo-att-total" id="incidenciasDiaTotal">Consultando...</span></div><div id="avisoIncidenciasInicio" class="demo-att-notice" style="display:none" role="status"></div><div id="resumenIncidenciasDia" class="demo-att-kpis"><div class="demo-att-empty">Preparando indicadores...</div></div><div id="incidenciasDiaLista" class="attendance-detail-panel" style="display:none" aria-live="polite"></div><p class="demo-att-footnote">La asistencia correcta se muestra como A en la matriz; no se contabiliza como incidencia.</p></section>
     <div class="v2-metrics">
       <article class="v2-metric" style="--accent:#1378bd;--pale:#e6f3ff"><div class="v2-metric-head"><span>Personal total</span><i>♙</i></div><strong id="homeV2Personal">—</strong><div class="v2-metric-foot"><b>Estado de fuerza</b><span>· padrón del portal</span></div><div class="v2-mini-bar"><span></span></div></article>
       <article class="v2-metric" style="--accent:#159b72;--pale:#e4f7ef"><div class="v2-metric-head"><span>Presentes</span><i>✓</i></div><strong id="homeAsistenciaPresentes">N/D</strong><div class="v2-metric-foot"><b>Presencia</b><span>· HISTORIAL del día</span></div><div class="v2-mini-bar"><span></span></div></article>
@@ -1338,7 +1379,7 @@ button.attendance-status-card{cursor:pointer}button.attendance-status-card:hover
     </div>
 
 
-  <section id="attendanceDailyPanel" class="demo-att-card"><div class="demo-att-section-title"><div><span class="demo-att-eyebrow">TODOS LOS SERVICIOS</span><h2 id="incidenciasDiaTitulo">Concentrado general de incidencias</h2><p id="incidenciasDiaDescripcion">Consulta las incidencias del día seleccionado.</p></div><span class="demo-att-total" id="incidenciasDiaTotal">Consultando...</span></div><div id="avisoIncidenciasInicio" class="demo-att-notice" style="display:none" role="status"></div><div id="resumenIncidenciasDia" class="demo-att-kpis"><div class="demo-att-empty">Preparando indicadores...</div></div><div id="incidenciasDiaLista" class="attendance-detail-panel" style="display:none" aria-live="polite"></div><p class="demo-att-footnote">La asistencia correcta se muestra como A en la matriz; no se contabiliza como incidencia.</p></section>
+
   </div>
 </section>
 <div class="module-view" id="estadoView">
@@ -3544,20 +3585,12 @@ function cambiarModulo(modulo, boton){
   }
 
   if(modulo === 'asistencias'){
-    construirServiciosAsistencias();
+    const fi=document.getElementById('asistenciaFechaInicio');
+    const ff=document.getElementById('asistenciaFechaFin');
+    if(fi&&!fi.value)fi.value=fechaISOHoy();
+    if(ff&&!ff.value)ff.value=fechaISOHoy();
+    asistenciasInicializadasV2=true;
     cargarCatalogoServiciosAsistenciasOficial();
-    // La API de HISTORIAL permite servicio vacío: significa todos los servicios.
-    // El catálogo del filtro se llena con los servicios que regresen en la consulta real.
-    if(!asistenciasInicializadasV2){
-      asistenciasInicializadasV2 = true;
-      construirServiciosAsistencias();
-      inicializarAsistenciasAutomaticas();
-    }else if(!datosAsistencias && !consultaAsistenciasEnCurso){
-      const fi=document.getElementById('asistenciaFechaInicio');
-      const ff=document.getElementById('asistenciaFechaFin');
-      if(fi&&!fi.value)fi.value=fechaISOHoy();
-      if(ff&&!ff.value)ff.value=fechaISOHoy();
-    }
   }
 }
 
@@ -4641,7 +4674,7 @@ let catalogoAsistenciasEnCurso=false;
 let catalogoAsistenciasCargado=false;
 function cargarCatalogoServiciosAsistenciasOficial(forzar=false){
   if(catalogoAsistenciasEnCurso) return;
-  if(catalogoAsistenciasCargado && !forzar){if(!datosAsistencias&&!consultaAsistenciasEnCurso)consultarAsistencias(true);return;}
+  if(catalogoAsistenciasCargado && !forzar){if(!datosAsistencias&&!consultaAsistenciasEnCurso&&document.getElementById('asistenciaServicio')?.value)consultarAsistencias(true);return;}
   const info=document.getElementById('asistenciasInfo');
   if(info)info.textContent='Cargando catálogo de HISTORIAL...';
   const select=document.getElementById('asistenciaServicio');
@@ -4651,14 +4684,16 @@ function cargarCatalogoServiciosAsistenciasOficial(forzar=false){
   const script=document.createElement('script');
   let terminado=false;
   const limpiar=()=>{catalogoAsistenciasEnCurso=false;if(select)select.disabled=false;try{delete window[callback]}catch(e){};try{script.remove()}catch(e){}};
-  const timeout=setTimeout(()=>{if(terminado)return;terminado=true;limpiar();if(info)info.textContent='No fue posible cargar el catálogo. Pulsa Actualizar para reintentar.';},20000);
+  const timeout=setTimeout(()=>{if(terminado)return;terminado=true;limpiar();if(info)info.textContent='No fue posible cargar el catálogo. Pulsa Actualizar para reintentar.';},60000);
   window[callback]=function(data){if(terminado)return;terminado=true;clearTimeout(timeout);try{
     if(!data||data.ok!==true||!Array.isArray(data.serviciosAsistencia))throw new Error(data?.error||'Respuesta de catálogo inválida');
+    const primeraCarga=!catalogoAsistenciasCargado;
     serviciosAsistencia=data.serviciosAsistencia;
-    catalogoAsistenciasCargado=true;
     construirServiciosAsistencias();
+    if(select && select.options.length>1 && (primeraCarga || !select.value))select.selectedIndex=1;
+    catalogoAsistenciasCargado=!!(select && select.options.length>1);
     limpiar();
-    if(serviciosAsistencia.length && document.getElementById('asistenciasView').classList.contains('active'))consultarAsistencias(forzar?'forzar':true);
+    if(catalogoAsistenciasCargado && select.value && document.getElementById('asistenciasView').classList.contains('active'))consultarAsistencias(forzar?'forzar':true);
     else if(info && !serviciosAsistencia.length)info.textContent='HISTORIAL no devolvió servicios.';
   }catch(error){if(info)info.textContent='Error de catálogo: '+error.message;console.error('Catálogo oficial de asistencias:',error)}finally{limpiar()}};
   script.onerror=function(){if(terminado)return;terminado=true;clearTimeout(timeout);limpiar();if(info)info.textContent='Error de conexión al catálogo HISTORIAL';console.error('Error de conexión al catálogo HISTORIAL')};
@@ -4827,6 +4862,7 @@ function consultarAsistencias(automatica=false){
   if(!catalogoAsistenciasCargado){cargarCatalogoServiciosAsistenciasOficial(true);return;}
 
   const servicio = document.getElementById("asistenciaServicio").value;
+  if(!servicio){document.getElementById("asistenciasInfo").textContent="Selecciona un servicio para consultar.";return;}
   const fechaInicio = document.getElementById("asistenciaFechaInicio").value;
   const fechaFin = document.getElementById("asistenciaFechaFin").value;
   const scopeConsulta = document.getElementById("attendanceHistoryScope");
@@ -5461,10 +5497,11 @@ let datosIncidenciasInicioIndependientes=null;
 let secuenciaIncidenciasInicio=0;
 let fechaIncidenciasInicioConsultada='';
 // Los seis módulos se muestran siempre, independientemente de la API.
+function iconoIncidenciaInicio30Nov(code){const paths={"F": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M8 3v4m8-4v4M4 10h16m-11 3 6 5m0-5-6 5\"/>", "INC": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"15\" rx=\"2\"/><path d=\"M8 6V3h8v3m-4 4v7m-3-3h6\"/>", "FR": "<path d=\"M5 3h10l4 4v14H5zM14 3v5h5M8 11h5m-5 4h3m5-2v4m0 2h.01\"/>", "V": "<circle cx=\"12\" cy=\"7\" r=\"3\"/><path d=\"M5 21v-3a7 7 0 0 1 14 0v3zM4 5a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6\"/>", "VAC": "<path d=\"M2 12a10 10 0 0 1 20 0H2zm10-9v17a2 2 0 0 0 4 0M7 12c0-5 2-9 5-9s5 4 5 9\"/>", "AP": "<path d=\"M3 14l4-3 5 2h5a2 2 0 0 1 0 4h-5m-9-3 4 7 13-6M3 14v7\"/><path d=\"M12 9l-4-4a3 3 0 0 1 4-3 3 3 0 0 1 4 3z\"/>"};return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[code]||""}</svg>`;}
 function pintarModulitosInicioSinDatos(){
  const host=document.getElementById('resumenIncidenciasDia');if(!host)return;
  const labels=[['F','FALTA CONFIRMADA','Requiere seguimiento'],['INC','INCAPACIDAD','Incapacidad reportada'],['FR','FALTA DE REGISTRO EN FORMULARIO','Formulario sin registro'],['V','VACANTE REPORTADA','Vacantes vigentes'],['VAC','VACACIONES','Vacaciones autorizadas'],['AP','APOYO','Apoyos del periodo']];
- host.innerHTML=labels.map(([code,label,sub])=>`<button type="button" class="demo-att-kpi demo-att-kpi-${code}" disabled aria-label="${label}: datos no disponibles"><span class="demo-att-kpi-icon">${code}</span><span class="demo-att-kpi-copy"><b>${label}</b><small>${sub}</small></span><strong>—</strong></button>`).join('');
+ host.innerHTML=labels.map(([code,label,sub])=>`<button type="button" class="demo-att-kpi demo-att-kpi-${code}" disabled aria-label="${label}: datos no disponibles"><span class="demo-att-kpi-icon">${iconoIncidenciaInicio30Nov(code)}</span><span class="demo-att-kpi-copy"><b>${label}</b><small>${sub}</small></span><strong>—</strong></button>`).join('');
 }
 function mostrarAvisoConsultaInicio(mensaje,puedeReintentar){
  const aviso=document.getElementById('avisoIncidenciasInicio');if(!aviso)return;
@@ -5494,7 +5531,7 @@ function consultarIncidenciasInicioIndependientes(fecha,forzar=false){
   const conteos=respuesta.incidenciasInicio.conteos||{};
   const labels=[['F','FALTA CONFIRMADA','Requiere seguimiento'],['INC','INCAPACIDAD','Incapacidad reportada'],['FR','FALTA DE REGISTRO EN FORMULARIO','Formulario sin registro'],['V','VACANTE REPORTADA','Vacantes vigentes'],['VAC','VACACIONES','Vacaciones autorizadas'],['AP','APOYO','Apoyos del periodo']];
   const host=document.getElementById('resumenIncidenciasDia');
-  if(host)host.innerHTML=labels.map(([code,label,sub])=>`<button type="button" class="demo-att-kpi demo-att-kpi-${code}" onclick="mostrarDetalleIncidenciaV2('${code}')" aria-label="Ver detalle de ${label}"><span class="demo-att-kpi-icon">${code}</span><span class="demo-att-kpi-copy"><b>${label}</b><small>${sub}</small></span><strong>${Number(conteos[code]||0).toLocaleString('es-MX')}</strong></button>`).join('');
+  if(host)host.innerHTML=labels.map(([code,label,sub])=>`<button type="button" class="demo-att-kpi demo-att-kpi-${code}" onclick="mostrarDetalleIncidenciaV2('${code}')" aria-label="Ver detalle de ${label}"><span class="demo-att-kpi-icon">${iconoIncidenciaInicio30Nov(code)}</span><span class="demo-att-kpi-copy"><b>${label}</b><small>${sub}</small></span><strong>${Number(conteos[code]||0).toLocaleString('es-MX')}</strong></button>`).join('');
   if(total)total.textContent=Object.keys(conteos).reduce((n,k)=>n+Number(conteos[k]||0),0).toLocaleString('es-MX')+' incidencias';
   const desc=document.getElementById('incidenciasDiaDescripcion');if(desc)desc.textContent='Todos los servicios · '+formatearFechaCorta(fecha);
  };
