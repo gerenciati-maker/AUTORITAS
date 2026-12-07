@@ -1328,6 +1328,7 @@ button.attendance-status-card{cursor:pointer}button.attendance-status-card:hover
       <button class="sidebar-sub-link" onclick="cambiarVehicularSubmodulo('historialVehicular',this)">Historial vehicular</button>
     </div>
   </div>
+  <button class="sidebar-link module-btn" data-module="gps" onclick="cambiarModulo('gps',this)"><span class="sidebar-icon">⌖</span><span>Monitoreo GPS</span></button>
   <div class="sidebar-footer">AUTORITAS MÉXICO<br>CONTROL DE OPERACIONES </div>
 <img class="sidebar-watermark" src="data:image/png;base64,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" alt="" aria-hidden="true">
 </aside>
@@ -1493,6 +1494,13 @@ button.attendance-status-card{cursor:pointer}button.attendance-status-card:hover
   </div>
 </section>
 
+<section id="gpsView" class="module-view">
+  <div class="data-card">
+    <div class="data-head"><div><h2>Monitoreo GPS</h2><p>Ubicaciones, recorridos y visitas · acceso privado</p></div><a class="map-link" href="https://script.google.com/macros/s/AKfycbx-0UuiLCMO1hvTm5SEmZIwBvMEIflczAf3095zuzwYkk_4RIqRA_NZN8Tc3kFHcbdm/exec" target="_blank" rel="noopener noreferrer">Abrir visor privado ↗</a></div>
+    <div style="padding:12px 18px;color:#667085;font-size:12px">Si el mapa no aparece, abre el visor privado e inicia sesión con la cuenta autorizada de Google.</div>
+    <div id="gpsFrameHostAutoritas"></div>
+  </div>
+</section>
 </main>
 </div>
 
@@ -1947,7 +1955,18 @@ function finalizarCargaInicialEstado(){
   // Unidades se consulta de forma independiente y no depende de Estado de fuerza.
 }
 
+function cargarVisorGPSAutoritas(){
+  const host=document.getElementById('gpsFrameHostAutoritas');
+  if(!host)return;
+  const frame=document.createElement('iframe');
+  frame.title='Visor privado GPS AUTORITAS';
+  frame.src='https://script.google.com/macros/s/AKfycbx-0UuiLCMO1hvTm5SEmZIwBvMEIflczAf3095zuzwYkk_4RIqRA_NZN8Tc3kFHcbdm/exec?portal=1';
+  frame.style.cssText='width:100%;height:80vh;min-height:620px;border:0;display:block';
+  frame.referrerPolicy='no-referrer';
+  host.replaceChildren(frame);
+}
 function refrescarPortalAutoritas(){
+  if(document.getElementById('gpsView').classList.contains('active')){cargarVisorGPSAutoritas();return;}
   cacheAsistencias.clear();
   if(document.getElementById('asistenciasView').classList.contains('active')){cargarCatalogoServiciosAsistenciasOficial(true);return;}
   if(document.getElementById('inicioView').classList.contains('active'))consultarIncidenciasInicioV2(true);
@@ -3543,13 +3562,16 @@ function cambiarModulo(modulo, boton){
     directorio: 'directorioView',
     asistencias: 'asistenciasView',
     protocolos: 'protocolosView',
-    vehicular: 'vehicularView'
+    vehicular: 'vehicularView',
+    gps: 'gpsView'
   };
 
   const vista = document.getElementById(vistas[modulo]);
   if(vista) vista.classList.add('active');
   if(boton) boton.classList.add('active');
 
+  const gpsHost = document.getElementById('gpsFrameHostAutoritas');
+  if(gpsHost){ if(modulo === 'gps'){ if(!gpsHost.firstChild) cargarVisorGPSAutoritas(); } else { gpsHost.replaceChildren(); } }
   if(modulo === 'protocolos'){ inicializarProtocolos(); }
 
   if(modulo === 'directorio'){
