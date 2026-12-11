@@ -1342,6 +1342,7 @@ button.attendance-status-card{cursor:pointer}button.attendance-status-card:hover
       <div class="v2-hero-actions"><label class="inicio-fecha-chip inicio-fecha-global"><span>Consultar fecha</span><input id="homeIncidenciasFechaInicio" type="date" aria-label="Fecha de indicadores de Inicio" onchange="consultarIncidenciasInicioV2()"></label><button class="v2-primary" type="button" onclick="consultarIncidenciasInicioV2(true)">↻ Actualizar vista</button></div>
     </div>
   <section id="attendanceDailyPanel" class="demo-att-card"><div class="demo-att-section-title"><div><span class="demo-att-eyebrow">TODOS LOS SERVICIOS</span><h2 id="incidenciasDiaTitulo">Concentrado general de incidencias</h2><p id="incidenciasDiaDescripcion">Consulta las incidencias del día seleccionado.</p></div><span class="demo-att-total" id="incidenciasDiaTotal">Consultando...</span></div><div id="avisoIncidenciasInicio" class="demo-att-notice" style="display:none" role="status"></div><div id="resumenIncidenciasDia" class="demo-att-kpis"><div class="demo-att-empty">Preparando indicadores...</div></div><div id="incidenciasDiaLista" class="attendance-detail-panel" style="display:none" aria-live="polite"></div><p class="demo-att-footnote">La asistencia correcta se muestra como A en la matriz; no se contabiliza como incidencia.</p></section>
+<section class="demo-att-card" id="homeFaltasRH"><div class="demo-att-section-title"><div><span class="demo-att-eyebrow">RECURSOS HUMANOS</span><h2>Seguimiento de faltas</h2><p>Faltas confirmadas acumuladas por empleado en todos los servicios.</p></div></div><div class="demo-att-filter-grid"><label>Desde<input type="date" id="rhFaltasDesde"></label><label>Hasta<input type="date" id="rhFaltasHasta"></label><button type="button" class="demo-att-button" onclick="consultarFaltasRHInicio()">Consultar faltas</button></div><div id="rhFaltasResultado" aria-live="polite" style="margin-top:15px">Selecciona el periodo para consultar.</div></section>
     <div class="v2-metrics">
       <article class="v2-metric" style="--accent:#1378bd;--pale:#e6f3ff"><div class="v2-metric-head"><span>Personal total</span><i>♙</i></div><strong id="homeV2Personal">—</strong><div class="v2-metric-foot"><b>Estado de fuerza</b><span>· padrón del portal</span></div><div class="v2-mini-bar"><span></span></div></article>
       <article class="v2-metric" style="--accent:#159b72;--pale:#e4f7ef"><div class="v2-metric-head"><span>Presentes</span><i>✓</i></div><strong id="homeAsistenciaPresentes">N/D</strong><div class="v2-metric-foot"><b>Presencia</b><span>· HISTORIAL del día</span></div><div class="v2-mini-bar"><span></span></div></article>
@@ -5695,6 +5696,21 @@ function cerrarDetalleIncidenciasV2(){const d=document.getElementById('incidenci
 
 cargarDatos();
 
+
+let rhFaltasSecuencia=0;
+async function consultarFaltasRHInicio(){
+ const a=document.getElementById('rhFaltasDesde'),b=document.getElementById('rhFaltasHasta'),host=document.getElementById('rhFaltasResultado');
+ const seq=++rhFaltasSecuencia;
+ if(!a.value||!b.value||a.value>b.value){host.textContent='Selecciona un periodo válido.';return;}
+ host.textContent='Consultando faltas confirmadas…';
+ try{
+ const r=await jsonpAsistenciaV7({modulo:'seguimientofaltasrh',fechaInicio:a.value,fechaFin:b.value});
+ if(seq!==rhFaltasSecuencia)return;
+ if(!r||r.ok!==true||!Array.isArray(r.empleados))throw new Error(r?.error||'Publica la versión actualizada del SCRIPT.');
+ if(!r.empleados.length){host.textContent='Sin faltas confirmadas en el periodo.';return;}
+ host.innerHTML='<div class="demo-att-table-wrap"><table class="demo-att-table"><thead><tr><th>No. de empleado</th><th>Nombre del guardia</th><th>Faltas confirmadas</th><th>Fechas y servicios</th></tr></thead><tbody>'+r.empleados.map(e=>`<tr><td>${escapeHtml(String(e.numero))}</td><td>${escapeHtml(e.nombre)}</td><td><strong>${Number(e.faltas)}</strong></td><td><details><summary>Ver detalle</summary>${e.detalle.map(d=>`<div style="padding:5px 0">${escapeHtml(formatearFechaCorta(d.fecha))} · ${escapeHtml(d.servicios.join(' / '))}</div>`).join('')}</details></td></tr>`).join('')+'</tbody></table></div>';
+ }catch(e){if(seq===rhFaltasSecuencia)host.textContent='Error: '+e.message;}
+}
 </script>
 
 </body>
