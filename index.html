@@ -5462,17 +5462,16 @@ function detalleGrupoApoyoV8(g,turno='GENERAL'){
  const base=seleccion[0], unico=a=>[...new Set(a.filter(Boolean))];
  const rutas=campo=>unico(seleccion.map(r=>campo==='origen'?r.servicioOrigen:r.servicioDestino||r.servicio));
  const cod=t=>unico(g.filter(r=>turnoApoyoV8(r)===t).map(obtenerCodigoAsistencia));
- return {...base,origen:rutas('origen'),destino:rutas('destino'),diurno:cod('D'),nocturno:cod('N'),observaciones:unico(g.map(r=>r.observaciones)),grupo:g};
+ const diurno=cod('D'), nocturno=cod('N'); if(!diurno.length && ap.some(r=>!turnoApoyoV8(r)) && !ap.some(r=>turnoApoyoV8(r))) diurno.push('AP');
+ return {...base,origen:rutas('origen'),destino:rutas('destino'),diurno,nocturno,observaciones:unico(g.map(r=>r.observaciones)),grupo:g};
 }
-let filtroApoyoInicioV8='GENERAL';
 function tablaApoyosV9(filas,periodo,turno='GENERAL'){
  const esc=escapeHtml, lista=a=>a.map(esc).join('<br>'), cod=a=>a.map(c=>`<span class="codigo-asistencia codigo-${esc(c)}">${esc(c)}</span>`).join(' ');
  return `<div class="apoyo-v9-scroll"><table class="apoyo-v9-table"><thead><tr>${periodo?'<th>FECHA</th>':''}<th>ELEMENTO</th><th>ORIGEN</th><th>DESTINO</th>${turno!=='N'?'<th>DIURNO</th>':''}${turno!=='D'?'<th>NOCTURNO</th>':''}<th>OBSERVACIONES</th></tr></thead><tbody>${filas.map(r=>`<tr>${periodo?`<td>${esc(r.fecha)}</td>`:''}<td><strong>${esc(r.nombre)}</strong><small>No. ${esc(r.numeroEmpleado)}</small></td><td>${lista(r.origen)}</td><td>${lista(r.destino)}</td>${turno!=='N'?`<td>${cod(r.diurno)}</td>`:''}${turno!=='D'?`<td>${cod(r.nocturno)}</td>`:''}<td>${lista(r.observaciones)}</td></tr>`).join('')}</tbody></table>${filas.length?'':'<div class="attendance-detail-empty">Sin apoyos registrados para la selección.</div>'}</div>`;
 }
 function pintarInicioApoyoV8(registros,fecha){
- const host=document.getElementById('incidenciasDiaLista');if(!host)return;const grupos=gruposApoyoV8(registros), filas=grupos.map(g=>detalleGrupoApoyoV8(g,filtroApoyoInicioV8)).filter(Boolean), cuenta=t=>grupos.filter(g=>g.some(r=>obtenerCodigoAsistencia(r)==='AP'&&turnoApoyoV8(r)===t)).length;
- host.innerHTML=`<div class="attendance-detail-head"><div><b>CONTROL DE APOYOS</b><small>${escapeHtml(fecha)}</small></div><button onclick="cerrarDetalleIncidenciasV2()">Cerrar detalle</button></div><div class="apoyo-v9-kpis">${[['ELEMENTOS DE APOYO',grupos.length],['DIURNO',cuenta('D')],['NOCTURNO',cuenta('N')]].map(k=>`<div><small>${k[0]}</small><strong>${k[1]}</strong></div>`).join('')}</div><div class="apoyo-v9-filter"><label>Turno <select id="filtroApoyoInicioV8"><option value="GENERAL">GENERAL</option><option value="D">DIURNO</option><option value="N">NOCTURNO</option></select></label></div>${tablaApoyosV9(filas,false,filtroApoyoInicioV8)}`;
- const sel=document.getElementById('filtroApoyoInicioV8');sel.value=filtroApoyoInicioV8;sel.onchange=()=>{filtroApoyoInicioV8=sel.value;pintarInicioApoyoV8(registros,fecha)};
+ const host=document.getElementById('incidenciasDiaLista');if(!host)return;const grupos=gruposApoyoV8(registros), filas=grupos.map(g=>detalleGrupoApoyoV8(g,'GENERAL')).filter(Boolean), cuenta=t=>grupos.filter(g=>g.some(r=>obtenerCodigoAsistencia(r)==='AP'&&turnoApoyoV8(r)===t)).length;
+ host.innerHTML=`<div class="attendance-detail-head"><div><b>CONTROL DE APOYOS</b><small>${escapeHtml(fecha)}</small></div><button onclick="cerrarDetalleIncidenciasV2()">Cerrar detalle</button></div><div class="apoyo-v9-kpis">${[['ELEMENTOS DE APOYO',grupos.length],['DIURNO',cuenta('D')],['NOCTURNO',cuenta('N')]].map(k=>`<div><small>${k[0]}</small><strong>${k[1]}</strong></div>`).join('')}</div>${tablaApoyosV9(filas,false)}`;
 }
 function movimientosApoyoV8(data){return Array.isArray(data.movimientosApoyo)?data.movimientosApoyo:(data.registros||[]);}
 function pintarApoyosTurnosV8(data,servicio){const grupos=gruposApoyoV8(movimientosApoyoV8(data));[['apoyosPeriodo','apoyosPeriodoContenido',true],['apoyosRealizados','apoyosRealizadosContenido',false]].forEach(([id,cont,rec])=>{const caja=document.getElementById(id),host=document.getElementById(cont);caja.style.display='block';const filas=grupos.filter(g=>g.some(r=>obtenerCodigoAsistencia(r)==='AP'&&coincideServicioAsistenciasV2(rec?(r.servicioDestino||r.servicio):r.servicioOrigen,servicio))).map(g=>detalleGrupoApoyoV8(g));host.innerHTML=tablaApoyosV9(filas,true);});}
