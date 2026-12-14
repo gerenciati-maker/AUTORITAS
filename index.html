@@ -1277,7 +1277,7 @@ button.attendance-status-card{cursor:pointer}button.attendance-status-card:hover
 @media(max-width:1100px){#inicioView #resumenIncidenciasDia{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){#inicioView #resumenIncidenciasDia{grid-template-columns:repeat(2,minmax(0,1fr))}#inicioView .v2-dashboard-grid{grid-template-columns:1fr}#inicioView .v2-hero-actions{flex-wrap:wrap}#estadoView .baja-person{grid-template-columns:96px minmax(0,1fr)}#estadoView .baja-person .baja-photo{width:96px;height:116px}}
 </style>
-</head>
+<style>.apoyo-v9-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}.apoyo-v9-kpis>div{border:1px solid #dce7ef;border-radius:10px;padding:12px;background:#f7fafc}.apoyo-v9-kpis small,.apoyo-v9-table small{display:block;color:#62788e;font-size:11px}.apoyo-v9-kpis strong{display:block;font-size:25px;color:#234766;margin-top:5px}.apoyo-v9-filter{padding:0 14px 12px}.apoyo-v9-filter select{padding:7px;border:1px solid #dce7ef;border-radius:6px}.apoyo-v9-scroll{overflow:auto}.apoyo-v9-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.45}.apoyo-v9-table th{background:#f1f6fa;color:#405a73;font-size:10px;text-align:left;padding:10px;white-space:nowrap}.apoyo-v9-table td{padding:10px;border-bottom:1px solid #edf1f5;vertical-align:middle;overflow-wrap:anywhere}.apoyo-v9-table td strong{color:#234766}.apoyo-v9-table td:last-child{min-width:120px}.apoyo-v9-table tr:hover td{background:#f7fafc}</style></head>
 
 <body>
 
@@ -5450,54 +5450,32 @@ function renderizarSeguimientoFaltas(faltas){
 function firmaPatronV7(e,fechas){const d=e.dias||{};return fechas.map(f=>d[f]&&d[f].codigo?d[f].codigo:"-").join("|");}
 function renderizarMatrizAsistencias(fechas,empleados,mostrarServicio=false){
  const c=document.getElementById("matrizAsistencias"); if(!empleados.length){c.innerHTML='<div class="empty">No se encontraron registros para los filtros seleccionados.</div>';return;}
- const mapaApoyos=new Map(gruposApoyoV8(movimientosApoyoV8(datosAsistencias?.asistencias||datosAsistencias||{})).map(g=>[normalizarFechaAsistencia(g[0].fecha)+'|'+clavePersonaApoyoV8(g[0]),g]));
  const gm=new Map(); empleados.forEach(e=>{const k=firmaPatronV7(e,fechas);if(!gm.has(k))gm.set(k,[]);gm.get(k).push(e)}); const grupos=[...gm.values()].sort((a,b)=>b.length-a.length).map(g=>g.sort((a,b)=>normalizarTextoAsistenciaV7(a.nombre).localeCompare(normalizarTextoAsistenciaV7(b.nombre),"es")));
  let h='<div class="asistencia-table-wrap"><table class="asistencia-table"><thead><tr><th>Nombre del empleado</th>'+(mostrarServicio?'<th>Servicio</th>':'')+fechas.map(f=>`<th>${nombreDiaCorto(f)}<br>${formatearFechaCorta(f)}</th>`).join('')+'</tr></thead><tbody>';
- grupos.forEach((g,gi)=>{if(gi)h+=`<tr class="asistencia-separador"><td colspan="${fechas.length+1+(mostrarServicio?1:0)}"></td></tr>`;g.forEach(e=>{const nombre=e.nombre||e.NOMBRE||"SIN NOMBRE",numero=e.numeroEmpleado||e.numero||e.noEmpleado||e.NO_EMPLEADO||"",dias=e.dias||{};h+=`<tr><td><div class="asistencia-nombre">${escapeHtml(nombre)}</div><div class="asistencia-numero">No. empleado: ${escapeHtml(numero)}</div></td>`+(mostrarServicio?`<td>${escapeHtml(servicioDeEmpleadoAsistenciaV7(e)||'—')}</td>`:'');fechas.forEach(f=>{let r=dias[f];if(r===undefined){const k=Object.keys(dias).find(k=>normalizarFechaAsistencia(k)===normalizarFechaAsistencia(f));r=k?dias[k]:null}const grupo=mapaApoyos.get(normalizarFechaAsistencia(f)+'|'+String(numero).trim());if(grupo){const d=detalleGrupoApoyoV8(grupo);const codTurno=t=>[...new Set(grupo.filter(x=>turnoApoyoV8(x)===t).map(obtenerCodigoAsistencia))].join('/')||'—';h+=`<td><span class="codigo-asistencia codigo-AP codigo-click" title="${escapeHtml(d.estado)}" onclick="verDetalleApoyoV7('${escapeHtml(String(numero))}','${escapeHtml(f)}')">${escapeHtml(codTurno('D')+' / '+codTurno('N'))}</span></td>`;return;}const cod=obtenerCodigoAsistencia(r);if(!cod){h+='<td class="asistencia-sin-registro" title="Sin registro en HISTORIAL"></td>';return;}const cl='codigo-'+cod;if(cod==='F')h+=`<td><span class="codigo-asistencia ${cl} codigo-click" onclick="verHistorialFaltaV7('${escapeHtml(String(numero))}','${escapeHtml(f)}','${escapeHtml(nombre)}')">F</span></td>`;else if(cod==='AP')h+=`<td><span class="codigo-asistencia ${cl} codigo-click" onclick="verDetalleApoyoV7('${escapeHtml(String(numero))}','${escapeHtml(f)}')">AP</span></td>`;else h+=`<td><span class="codigo-asistencia ${cl}">${escapeHtml(cod)}</span></td>`});h+='</tr>';})}); c.innerHTML=h+'</tbody></table></div>';
+ grupos.forEach((g,gi)=>{if(gi)h+=`<tr class="asistencia-separador"><td colspan="${fechas.length+1+(mostrarServicio?1:0)}"></td></tr>`;g.forEach(e=>{const nombre=e.nombre||e.NOMBRE||"SIN NOMBRE",numero=e.numeroEmpleado||e.numero||e.noEmpleado||e.NO_EMPLEADO||"",dias=e.dias||{};h+=`<tr><td><div class="asistencia-nombre">${escapeHtml(nombre)}</div><div class="asistencia-numero">No. empleado: ${escapeHtml(numero)}</div></td>`+(mostrarServicio?`<td>${escapeHtml(servicioDeEmpleadoAsistenciaV7(e)||'—')}</td>`:'');fechas.forEach(f=>{let r=dias[f];if(r===undefined){const k=Object.keys(dias).find(k=>normalizarFechaAsistencia(k)===normalizarFechaAsistencia(f));r=k?dias[k]:null}const cod=obtenerCodigoAsistencia(r);if(!cod){h+='<td class="asistencia-sin-registro" title="Sin registro en HISTORIAL"></td>';return;}const cl='codigo-'+cod;if(cod==='F')h+=`<td><span class="codigo-asistencia ${cl} codigo-click" onclick="verHistorialFaltaV7('${escapeHtml(String(numero))}','${escapeHtml(f)}','${escapeHtml(nombre)}')">F</span></td>`;else if(cod==='AP')h+=`<td><span class="codigo-asistencia ${cl} codigo-click" onclick="verDetalleApoyoV7('${escapeHtml(String(numero))}','${escapeHtml(f)}')">AP</span></td>`;else h+=`<td><span class="codigo-asistencia ${cl}">${escapeHtml(cod)}</span></td>`});h+='</tr>';})}); c.innerHTML=h+'</tbody></table></div>';
 }
-
-function turnoApoyoV8(r){const t=normalizarTextoAsistenciaV7(r.turno);return /DIURN/.test(t)?'D':/NOCTURN/.test(t)?'N':'?';}
+function turnoApoyoV8(r){const t=normalizarTextoAsistenciaV7(r.turno);return /^(D|TD|DIA|MATUTINO)$/.test(t)||/DIURN/.test(t)?'D':/^(N|TN|NOCHE)$/.test(t)||/NOCTURN/.test(t)?'N':'';}
 function clavePersonaApoyoV8(r){return String(r.numeroEmpleado||'').trim();}
-function gruposApoyoV8(registros){
- const m=new Map(); (registros||[]).forEach(r=>{const n=clavePersonaApoyoV8(r);if(!n||/^(NA|N\/A|0|-)$/i.test(n))return;const k=normalizarFechaAsistencia(r.fecha)+'|'+n;if(!m.has(k))m.set(k,[]);m.get(k).push(r);});
- return [...m.values()].filter(g=>g.some(r=>obtenerCodigoAsistencia(r)==='AP'));
-}
+function gruposApoyoV8(registros){const m=new Map();(registros||[]).forEach(r=>{const n=clavePersonaApoyoV8(r);if(!n||/^(NA|N\/A|0|-)$/i.test(n))return;const k=normalizarFechaAsistencia(r.fecha)+'|'+n;if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m.values()].filter(g=>g.some(r=>obtenerCodigoAsistencia(r)==='AP'));}
 function detalleGrupoApoyoV8(g,turno='GENERAL'){
- const ap=g.filter(r=>obtenerCodigoAsistencia(r)==='AP');const d=ap.filter(r=>turnoApoyoV8(r)==='D'),n=ap.filter(r=>turnoApoyoV8(r)==='N');
- if(turno==='D'&&!d.length||turno==='N'&&!d.length&&!n.length)return null;
- const base=(turno==='D'?d:n.length?n:d.length?d:ap)[0];if(!base)return null;
- const origen=base.servicioOrigen||'', destino=base.servicioDestino||base.servicio||'';
- const cierre=g.filter(r=>turnoApoyoV8(r)==='N');const codigos=new Set(cierre.map(obtenerCodigoAsistencia));
- let estado='En apoyo';
- if(turno!=='D'&&d.length){
-  if(codigos.size>1)estado='Registros nocturnos distintos · revisar';
-  else if(n.length)estado=d.some(r=>!coincideServicioAsistenciasV2(r.servicioDestino||r.servicio,destino))?'Cambio de destino':'Continúa en apoyo';
-  else if(cierre.some(r=>obtenerCodigoAsistencia(r)==='A'&&origen&&coincideServicioAsistenciasV2(r.servicio,origen)))estado='Retornó';
-  else if(codigos.has('FR'))estado='Retorno sin registro en Forms';
-  else if(codigos.has('F'))estado='Falta nocturna';
-  else if(!cierre.length)estado='Retorno sin confirmar';
-  else estado='Retorno sin confirmar · '+[...codigos].join('/');
- }else if(turnoApoyoV8(base)==='?')estado='Turno no identificado';
- const rutas=[...new Set((turno==='D'?d:ap).map(r=>(r.servicioOrigen||'No indicado')+' → '+(r.servicioDestino||r.servicio||'No indicado')))];
- return {...base,origen,destino,estado,rutas,grupo:g};
+ const ap=g.filter(r=>obtenerCodigoAsistencia(r)==='AP');const seleccion=turno==='GENERAL'?ap:ap.filter(r=>turnoApoyoV8(r)===turno);if(!seleccion.length)return null;
+ const base=seleccion[0], unico=a=>[...new Set(a.filter(Boolean))];
+ const rutas=campo=>unico(seleccion.map(r=>campo==='origen'?r.servicioOrigen:r.servicioDestino||r.servicio));
+ const cod=t=>unico(g.filter(r=>turnoApoyoV8(r)===t).map(obtenerCodigoAsistencia));
+ return {...base,origen:rutas('origen'),destino:rutas('destino'),diurno:cod('D'),nocturno:cod('N'),observaciones:unico(g.map(r=>r.observaciones)),grupo:g};
 }
 let filtroApoyoInicioV8='GENERAL';
+function tablaApoyosV9(filas,periodo,turno='GENERAL'){
+ const esc=escapeHtml, lista=a=>a.map(esc).join('<br>'), cod=a=>a.map(c=>`<span class="codigo-asistencia codigo-${esc(c)}">${esc(c)}</span>`).join(' ');
+ return `<div class="apoyo-v9-scroll"><table class="apoyo-v9-table"><thead><tr>${periodo?'<th>FECHA</th>':''}<th>ELEMENTO</th><th>ORIGEN</th><th>DESTINO</th>${turno!=='N'?'<th>DIURNO</th>':''}${turno!=='D'?'<th>NOCTURNO</th>':''}<th>OBSERVACIONES</th></tr></thead><tbody>${filas.map(r=>`<tr>${periodo?`<td>${esc(r.fecha)}</td>`:''}<td><strong>${esc(r.nombre)}</strong><small>No. ${esc(r.numeroEmpleado)}</small></td><td>${lista(r.origen)}</td><td>${lista(r.destino)}</td>${turno!=='N'?`<td>${cod(r.diurno)}</td>`:''}${turno!=='D'?`<td>${cod(r.nocturno)}</td>`:''}<td>${lista(r.observaciones)}</td></tr>`).join('')}</tbody></table>${filas.length?'':'<div class="attendance-detail-empty">Sin apoyos registrados para la selección.</div>'}</div>`;
+}
 function pintarInicioApoyoV8(registros,fecha){
- const host=document.getElementById('incidenciasDiaLista');if(!host)return;
- const filas=gruposApoyoV8(registros).map(g=>detalleGrupoApoyoV8(g,filtroApoyoInicioV8)).filter(Boolean);
- const cuenta=e=>filas.filter(r=>e.includes(r.estado)).length;
- host.innerHTML=`<div class="attendance-detail-head"><div><b>CONTROL DE APOYOS</b><small>${escapeHtml(fecha)} · ${filas.length} elementos</small></div><button onclick="cerrarDetalleIncidenciasV2()">Cerrar detalle</button></div><div style="padding:12px"><label>Turno <select id="filtroApoyoInicioV8"><option value="GENERAL">GENERAL</option><option value="D">DIURNO</option><option value="N">NOCTURNO</option></select></label><p>Elementos con apoyo: <b>${filas.length}</b> · En apoyo: <b>${cuenta(['En apoyo','Continúa en apoyo','Cambio de destino'])}</b> · Retornaron: <b>${cuenta(['Retornó'])}</b> · Sin registro Forms: <b>${cuenta(['Retorno sin registro en Forms'])}</b> · Otros / pendientes: <b>${filas.length-cuenta(['En apoyo','Continúa en apoyo','Cambio de destino','Retornó','Retorno sin registro en Forms'])}</b></p></div><div class="attendance-incidence-scroll"><table class="attendance-incidence-table"><thead><tr><th>Elemento</th><th>Origen → destino</th><th>Situación</th></tr></thead><tbody>${filas.map(r=>`<tr><td>${escapeHtml(r.nombre)} · ${escapeHtml(r.numeroEmpleado)}</td><td>${r.rutas.map(escapeHtml).join('<br>')}</td><td>${escapeHtml(r.estado)}</td></tr>`).join('')}</tbody></table></div>`;
+ const host=document.getElementById('incidenciasDiaLista');if(!host)return;const grupos=gruposApoyoV8(registros), filas=grupos.map(g=>detalleGrupoApoyoV8(g,filtroApoyoInicioV8)).filter(Boolean), cuenta=t=>grupos.filter(g=>g.some(r=>obtenerCodigoAsistencia(r)==='AP'&&turnoApoyoV8(r)===t)).length;
+ host.innerHTML=`<div class="attendance-detail-head"><div><b>CONTROL DE APOYOS</b><small>${escapeHtml(fecha)}</small></div><button onclick="cerrarDetalleIncidenciasV2()">Cerrar detalle</button></div><div class="apoyo-v9-kpis">${[['ELEMENTOS DE APOYO',grupos.length],['DIURNO',cuenta('D')],['NOCTURNO',cuenta('N')]].map(k=>`<div><small>${k[0]}</small><strong>${k[1]}</strong></div>`).join('')}</div><div class="apoyo-v9-filter"><label>Turno <select id="filtroApoyoInicioV8"><option value="GENERAL">GENERAL</option><option value="D">DIURNO</option><option value="N">NOCTURNO</option></select></label></div>${tablaApoyosV9(filas,false,filtroApoyoInicioV8)}`;
  const sel=document.getElementById('filtroApoyoInicioV8');sel.value=filtroApoyoInicioV8;sel.onchange=()=>{filtroApoyoInicioV8=sel.value;pintarInicioApoyoV8(registros,fecha)};
 }
 function movimientosApoyoV8(data){return Array.isArray(data.movimientosApoyo)?data.movimientosApoyo:(data.registros||[]);}
-function pintarApoyosTurnosV8(data,servicio){
- const grupos=gruposApoyoV8(movimientosApoyoV8(data));
- [['apoyosPeriodo','apoyosPeriodoContenido',true],['apoyosRealizados','apoyosRealizadosContenido',false]].forEach(([id,cont,rec])=>{
- const caja=document.getElementById(id),host=document.getElementById(cont);caja.style.display='block';
- const filas=grupos.filter(g=>g.some(r=>obtenerCodigoAsistencia(r)==='AP'&&coincideServicioAsistenciasV2(rec?(r.servicioDestino||r.servicio):r.servicioOrigen,servicio))).map(g=>detalleGrupoApoyoV8(g));
- host.innerHTML=filas.length?`<div style="overflow:auto"><table class="asistencia-apoyos-table"><thead><tr><th>Fecha</th><th>Elemento</th><th>Origen → destino</th><th>Situación</th></tr></thead><tbody>${filas.map(r=>`<tr><td>${escapeHtml(r.fecha)}</td><td>${escapeHtml(r.nombre)} · ${escapeHtml(r.numeroEmpleado)}</td><td>${r.rutas.map(escapeHtml).join('<br>')}</td><td>${escapeHtml(r.estado)}</td></tr>`).join('')}</tbody></table></div>`:'<div style="padding:14px">Sin apoyos en el periodo.</div>';
- });
-}
+function pintarApoyosTurnosV8(data,servicio){const grupos=gruposApoyoV8(movimientosApoyoV8(data));[['apoyosPeriodo','apoyosPeriodoContenido',true],['apoyosRealizados','apoyosRealizadosContenido',false]].forEach(([id,cont,rec])=>{const caja=document.getElementById(id),host=document.getElementById(cont);caja.style.display='block';const filas=grupos.filter(g=>g.some(r=>obtenerCodigoAsistencia(r)==='AP'&&coincideServicioAsistenciasV2(rec?(r.servicioDestino||r.servicio):r.servicioOrigen,servicio))).map(g=>detalleGrupoApoyoV8(g));host.innerHTML=tablaApoyosV9(filas,true);});}
 
 function registrosApoyoV7(data){return (Array.isArray(data.registros)?data.registros:[]).filter(r=>{const o=normalizarTextoAsistenciaV7(r.servicioOrigen),d=normalizarTextoAsistenciaV7(r.servicioDestino||r.servicio);return !!o&&o!==d;});}
 function unicosApoyoV7(a){const m=new Map();a.forEach(r=>{const k=[r.fecha,String(r.numeroEmpleado||''),normalizarTextoAsistenciaV7(r.servicioOrigen),normalizarTextoAsistenciaV7(r.servicioDestino||r.servicio)].join('|');if(!m.has(k))m.set(k,r)});return [...m.values()];}
@@ -5511,7 +5489,7 @@ function verDetalleApoyoV7(numero,fecha){
  const data=datosAsistencias?.asistencias||datosAsistencias||{};
  const g=gruposApoyoV8(movimientosApoyoV8(data)).find(g=>clavePersonaApoyoV8(g[0])===String(numero).trim()&&normalizarFechaAsistencia(g[0].fecha)===normalizarFechaAsistencia(fecha));
  if(!g)return;const d=detalleGrupoApoyoV8(g);
- abrirModalAsistencia(`<div class="asistencia-modal-head"><h3>Detalle de apoyo</h3><button class="asistencia-modal-close" onclick="cerrarModalAsistencia()">Cerrar</button></div><p>${escapeHtml(d.nombre)} · ${escapeHtml(fecha)} · ${escapeHtml(d.estado)}</p>${g.map(r=>`<p>${escapeHtml(r.turno||'Turno no indicado')} · ${escapeHtml(r.estatus||r.codigo)} · ${escapeHtml(r.servicioOrigen||'')} ${r.servicioOrigen?'→':''} ${escapeHtml(r.servicioDestino||r.servicio||'')}</p>`).join('')}`);
+ abrirModalAsistencia(`<div class="asistencia-modal-head"><h3>Detalle de apoyo</h3><button class="asistencia-modal-close" onclick="cerrarModalAsistencia()">Cerrar</button></div><p>${escapeHtml(d.nombre)} · ${escapeHtml(fecha)}</p>${g.map(r=>`<p>${escapeHtml(r.turno||'Turno no indicado')} · ${escapeHtml(r.estatus||r.codigo)} · ${escapeHtml(r.servicioOrigen||'')} ${r.servicioOrigen?'→':''} ${escapeHtml(r.servicioDestino||r.servicio||'')} · ${escapeHtml(r.observaciones||'')}</p>`).join('')}`);
 }
 function irDestinoV7(dest){const s=document.getElementById('asistenciaServicio');let ok=false;[...s.options].forEach(o=>{if(o.value&&coincideServicioAsistenciasV2(o.value,dest)){s.value=o.value;ok=true}});cerrarModalAsistencia();if(ok){cacheAsistencias.clear();consultarAsistencias(true)}else alert('El servicio destino no aparece en el catálogo de asistencias.');}
 
