@@ -5716,8 +5716,20 @@ async function consultarFaltasRHInicio(){
  const r=await jsonpAsistenciaV7({modulo:'seguimientofaltasrh',fechaInicio:a.value,fechaFin:b.value});
  if(seq!==rhFaltasSecuencia)return;
  if(!r||r.ok!==true||!Array.isArray(r.empleados))throw new Error(r?.error||'Publica la versión actualizada del SCRIPT.');
- if(!r.empleados.length){host.textContent='Sin faltas confirmadas en el periodo.';return;}
- host.innerHTML='<div class="demo-att-table-wrap"><table class="demo-att-table"><thead><tr><th>No. de empleado</th><th>Nombre del guardia</th><th>Faltas confirmadas</th><th>Fechas y servicios</th></tr></thead><tbody>'+r.empleados.map(e=>`<tr><td>${escapeHtml(String(e.numero))}</td><td>${escapeHtml(e.nombre)}</td><td><strong>${Number(e.faltas)}</strong></td><td><details><summary>Ver detalle</summary>${e.detalle.map(d=>`<div style="padding:5px 0">${escapeHtml(formatearFechaCorta(d.fecha))} · ${escapeHtml(d.servicios.join(' / '))}</div>`).join('')}</details></td></tr>`).join('')+'</tbody></table></div>';
+ const empleados=r.empleados;
+ host.innerHTML=`<div class="demo-att-kpis" style="margin-bottom:14px">${[['todos','ELEMENTOS CON FALTAS',empleados.length,'Ver todos'],['total','FALTAS ACUMULADAS',empleados.reduce((n,e)=>n+Number(e.faltas),0),'Consultar detalle'],['alerta','3 O MÁS FALTAS',empleados.filter(e=>Number(e.faltas)>=3).length,'Consultar casos']].map(([id,t,n,sub])=>`<button type="button" class="demo-att-kpi ${id==='alerta'?'demo-att-kpi-F':''}" data-rh-filtro="${id}" aria-pressed="${id==='todos'}" style="grid-template-rows:auto auto auto;min-height:85px"><span class="demo-att-kpi-copy"><b>${t}</b></span><strong>${n}</strong><span class="demo-att-kpi-copy"><small>${sub}</small></span></button>`).join('')}</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><label for="rhBuscarEmpleado" style="font-size:11px;font-weight:800">NÚMERO DE EMPLEADO</label><input id="rhBuscarEmpleado" type="search" inputmode="numeric" placeholder="Buscar número de empleado..." style="flex:1;min-width:160px;padding:10px;border:1px solid #d2dee8;border-radius:9px"><button type="button" id="rhLimpiarBusqueda" class="demo-att-button demo-att-secondary">Limpiar</button></div><div id="rhFaltasListado"></div>`;
+ let filtro='todos';
+ const buscar=host.querySelector('#rhBuscarEmpleado'), listado=host.querySelector('#rhFaltasListado');
+ const pintar=()=>{
+ const q=buscar.value.trim();
+ const filas=empleados.filter(e=>(filtro!=='alerta'||Number(e.faltas)>=3)&&String(e.numero).includes(q));
+ host.querySelectorAll('[data-rh-filtro]').forEach(btn=>{const activo=btn.dataset.rhFiltro===filtro;btn.setAttribute('aria-pressed',String(activo));btn.style.outline=activo?'2px solid #47779d':'none';});
+ listado.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;margin:12px 0;font-size:12px;color:#173d61"><strong>${filtro==='alerta'?'Elementos con 3 o más faltas':'Concentrado de faltas'}</strong><span>${filas.length} elementos</span></div>`+(filas.length?'<div class="demo-att-table-wrap"><table class="demo-att-table" style="min-width:560px"><thead><tr><th>No. de empleado</th><th>Nombre del guardia</th><th>Servicio(s) con faltas</th><th>Faltas confirmadas</th><th>Fechas y servicios</th></tr></thead><tbody>'+filas.map(e=>{const n=Number(e.faltas),detalle=Array.isArray(e.detalle)?e.detalle:[],servicios=[...new Set(detalle.flatMap(d=>d.servicios||[]))];return `<tr><td>${escapeHtml(String(e.numero))}</td><td><strong>${escapeHtml(e.nombre)}</strong></td><td>${escapeHtml(servicios.join(' / '))}</td><td><span class="demo-att-code ${n>=3?'demo-att-code-F':n===2?'demo-att-code-FR':''}">${n}</span></td><td><details ${filtro==='total'?'open':''}><summary style="cursor:pointer;color:#126eaa;font-weight:700">Ver detalle</summary>${detalle.map(d=>`<div style="padding:5px 0">${escapeHtml(formatearFechaCorta(d.fecha))} · ${escapeHtml((d.servicios||[]).join(' / '))}</div>`).join('')}</details></td></tr>`;}).join('')+'</tbody></table></div>':'<div class="demo-att-empty">No se encontraron elementos con esos criterios.</div>');
+ };
+ buscar.addEventListener('input',pintar);
+ host.querySelector('#rhLimpiarBusqueda').onclick=()=>{buscar.value='';filtro='todos';pintar();buscar.focus();};
+ host.querySelectorAll('[data-rh-filtro]').forEach(btn=>btn.onclick=()=>{filtro=filtro===btn.dataset.rhFiltro?'todos':btn.dataset.rhFiltro;pintar();});
+ pintar();
  }catch(e){if(seq===rhFaltasSecuencia)host.textContent='Error: '+e.message;}
 }
 </script>
